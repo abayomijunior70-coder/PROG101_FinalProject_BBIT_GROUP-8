@@ -1,0 +1,35 @@
+ALGORITHM: STUDENT ATTENDANCE MONITORING SYSTEM
+
+1. START.
+
+2. Declare all required variables.
+
+3. Enter the student's ID and name.
+
+4. Enter the total school days.
+
+5. Enter the number of days present, absent and excused.
+
+6. Enter the number of consecutive absences.
+
+7. Check if total school days are less than or equal to zero.
+   If TRUE, display "Invalid school days entered".
+
+8. Check if any attendance value is negative.
+   If TRUE, display "Invalid attendance records".
+
+9. Check if present + absent + excused days equal total school days.
+   If FALSE, display "Attendance records do not match".
+
+10. If all records are valid, calculate the attendance rate:
+    Attendance Rate = (Days Present / Total School Days) × 100.
+
+11. Check if attendance rate is below 80% OR consecutive absences are 3 or more.
+
+12. If TRUE, display "ATTENDANCE WARNING".
+
+13. Otherwise, display "GOOD ATTENDANCE".
+
+14. Display the student's details and attendance rate.
+
+15. END.

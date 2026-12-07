@@ -1,0 +1,49 @@
+BEGIN
+
+DECLARE studentID AS STRING
+DECLARE studentName AS STRING
+DECLARE totalSchoolDays AS INTEGER
+DECLARE daysPresent AS INTEGER
+DECLARE daysAbsent AS INTEGER
+DECLARE daysExcused AS INTEGER
+DECLARE consecutiveAbsences AS INTEGER
+DECLARE attendanceRate AS REAL
+DECLARE warningFlag AS BOOLEAN
+
+INPUT studentID
+INPUT studentName
+INPUT totalSchoolDays
+INPUT daysPresent
+INPUT daysAbsent
+INPUT daysExcused
+INPUT consecutiveAbsences
+
+SET warningFlag = FALSE
+
+IF totalSchoolDays <= 0 THEN
+    OUTPUT "Invalid school days entered"
+
+ELSE IF daysPresent < 0 OR daysAbsent < 0 OR daysExcused < 0 THEN
+    OUTPUT "Invalid attendance records"
+
+ELSE IF daysPresent + daysAbsent + daysExcused <> totalSchoolDays THEN
+    OUTPUT "Attendance records do not match"
+
+ELSE
+    attendanceRate = (daysPresent / totalSchoolDays) * 100
+
+    IF attendanceRate < 80 OR consecutiveAbsences >= 3 THEN
+        SET warningFlag = TRUE
+        OUTPUT "ATTENDANCE WARNING"
+    ELSE
+        OUTPUT "GOOD ATTENDANCE"
+    ENDIF
+
+    OUTPUT "Student ID: ", studentID
+    OUTPUT "Student Name: ", studentName
+    OUTPUT "Attendance Rate: ", attendanceRate
+    OUTPUT "Consecutive Absences: ", consecutiveAbsences
+
+ENDIF
+
+END

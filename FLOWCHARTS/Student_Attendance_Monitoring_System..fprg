@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="pecz"/>
+        <attribute name="authors" value="Abayomi.jr"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-03 01:44:58 PM"/>
+        <attribute name="created" value="QWJheW9taS5qcjtERVNLVE9QLTBRVFI4RUY7MjAyNi0xMi0wMzswMTowODo1MCBBTTszMzA0"/>
+        <attribute name="edited" value="QWJheW9taS5qcjtERVNLVE9QLTBRVFI4RUY7MjAyNi0xMi0wMzswMTo0NDo1OCBQTTsyOzM0MzY="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="StudentID" type="String" array="False" size=""/>
+            <declare name="StudentName" type="String" array="False" size=""/>
+            <declare name="DaysPresent" type="Integer" array="False" size=""/>
+            <declare name="DaysAbsent" type="Integer" array="False" size=""/>
+            <declare name="DaysExcused" type="Integer" array="False" size=""/>
+            <declare name="TotalSchoolDays" type="Integer" array="False" size=""/>
+            <declare name="consecutiveAbsences" type="Integer" array="False" size=""/>
+            <declare name="AttendanceRate" type="Real" array="False" size=""/>
+            <declare name="WarningFlag" type="Boolean" array="False" size=""/>
+            <input variable="StudentID"/>
+            <input variable="StudentName"/>
+            <input variable="TotalSchoolDays"/>
+            <input variable="DaysPresent"/>
+            <input variable="DaysAbsent"/>
+            <input variable="DaysExcused"/>
+            <input variable="consecutiveAbsences"/>
+            <assign variable="WarningFlag" expression="False"/>
+            <if expression="totalSchoolDays &lt;= 0">
+                <then>
+                    <output expression="&quot;Invalid school days entered&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="daysPresent &lt; 0 OR daysAbsent &lt; 0 OR daysExcused &lt; 0">
+                        <then>
+                            <output expression="&quot;Invalid attendance records&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="daysPresent + daysAbsent + daysExcused &lt;&gt; totalSchoolDays">
+                                <then>
+                                    <output expression="&quot;Attendance records do not match&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <assign variable="attendanceRate" expression="(daysPresent / totalSchoolDays) * 100"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                    <if expression="attendanceRate &lt; 80 OR consecutiveAbsences &gt;= 3">
+                        <then>
+                            <output expression="&quot;ATTENDANCE WARNING&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;GOOD ATTENDANCE&quot;" newline="True"/>
+                        </else>
+                    </if>
+                    <output expression="&quot;Student ID: &quot; + studentID" newline="True"/>
+                    <output expression="&quot;Student Name: &quot; + studentName" newline="True"/>
+                    <output expression="&quot;Attendance Rate: &quot; + attendanceRate + &quot;%&quot;" newline="True"/>
+                    <output expression="&quot;Consecutive Absences: &quot; + consecutiveAbsences" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
